@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pickle
 
-df = pd.read_csv('/content/diabetes_dataset.csv')
+df = pd.read_csv('diabetes_dataset.csv')
 
 st.title("Оценка факторов риска диабета")
 st.header("Интерактивный анализ медицинских показателей и прогнозирование на основе моделей машинного обучения")
@@ -20,7 +20,7 @@ tab1, tab2, tab3 = st.tabs([
 ])
 
 with tab1:
-    with open('/content/text1.txt', 'r', encoding='utf-8') as f:
+    with open('text1.txt', 'r', encoding='utf-8') as f:
         text_content = f.read()
 
     st.markdown(text_content)
@@ -30,7 +30,7 @@ with tab2:
     st.table(df.head())
 
     with st.expander("Описание данных"):
-        with open('/content/text2.txt', 'r', encoding='utf-8') as f:
+        with open('text2.txt', 'r', encoding='utf-8') as f:
           additional_content = f.read()
 
         st.markdown(additional_content)
