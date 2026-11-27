@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pickle
 
-df = pd.read_csv('diabetes_dataset.csv')
+df = pd.read_csv('/content/diabetes_dataset.csv')
 
 st.title("Оценка факторов риска диабета")
 st.header("Интерактивный анализ медицинских показателей и прогнозирование на основе моделей машинного обучения")
@@ -20,7 +20,7 @@ tab1, tab2, tab3 = st.tabs([
 ])
 
 with tab1:
-    with open('text1.txt', 'r', encoding='utf-8') as f:
+    with open('/content/text1.txt', 'r', encoding='utf-8') as f:
         text_content = f.read()
 
     st.markdown(text_content)
@@ -30,7 +30,7 @@ with tab2:
     st.table(df.head())
 
     with st.expander("Описание данных"):
-        with open('text2.txt', 'r', encoding='utf-8') as f:
+        with open('/content/text2.txt', 'r', encoding='utf-8') as f:
           additional_content = f.read()
 
         st.markdown(additional_content)
@@ -97,14 +97,14 @@ with tab2:
     elif options == "Социально-демографический портрет":
         st.subheader("Социально-демографический портрет")
 
-        fig, ax = plt.subplots(nrows=3, figsize=(7, 8))
+        fig, ax = plt.subplots(nrows=3, figsize=(8, 9))
 
         ct = pd.crosstab(df['diabetes_stage'], df['gender'], normalize='index') * 100
-        ct.plot(kind='bar', stacked=True, figsize=(10, 6), ax=ax[0])
+        ct.plot(kind='bar', stacked=True, ax=ax[0])
         ax[0].set_title("Распределение по полу")
         ax[0].set_xlabel("Стадия диабета")
         ax[0].set_ylabel("Доля пациентов (%)")
-
+        ax[0].legend(title="Пол", loc='upper left', bbox_to_anchor=(1.02, 1))
 
         ct = pd.crosstab(df['diabetes_stage'], df['ethnicity'], normalize='index') * 100
         ct.plot(kind='bar', stacked=True, figsize=(7,8), ax=ax[1])
@@ -112,9 +112,11 @@ with tab2:
         ax[1].set_xlabel("Стадия диабета")
         ax[1].set_ylabel("Количество")
         ax[1].tick_params(axis="x", rotation=45)
+        ax[1].legend(title="Этническая группа", loc='upper left', bbox_to_anchor=(1.02, 1))
 
         sns.histplot(data=df, x ='age', hue='diabetes_stage', kde=True, element="step", common_norm=False, ax=ax[2])
         ax[2].set(xlabel="Возраст (лет)", ylabel="Плотность / Количество", title='Распределение возраста по стадиям диабета')
+        sns.move_legend(ax[2], loc='upper left', bbox_to_anchor=(1.02, 1), title="Стадия диабета")
 
 
         plt.tight_layout()
