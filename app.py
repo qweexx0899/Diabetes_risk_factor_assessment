@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pickle
 
-df = pd.read_csv('/content/diabetes_dataset.csv')
+df = pd.read_csv('diabetes_dataset.csv')
 
 st.title("Оценка факторов риска диабета")
 st.header("Интерактивный анализ медицинских показателей и прогнозирование на основе моделей машинного обучения")
