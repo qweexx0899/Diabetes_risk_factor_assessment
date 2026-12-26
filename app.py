@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pickle
 
-df = pd.read_csv('diabetes_dataset.csv')
+df = pd.read_csv('/content/diabetes_dataset.csv')
 
 st.title("Оценка факторов риска диабета")
 st.header("Интерактивный анализ медицинских показателей и прогнозирование на основе моделей машинного обучения")
@@ -20,7 +20,7 @@ tab1, tab2, tab3 = st.tabs([
 ])
 
 with tab1:
-    with open('text1.txt', 'r', encoding='utf-8') as f:
+    with open('/content/text1.txt', 'r', encoding='utf-8') as f:
         text_content = f.read()
 
     st.markdown(text_content)
@@ -30,7 +30,7 @@ with tab2:
     st.table(df.head())
 
     with st.expander("Описание данных"):
-        with open('text2.txt', 'r', encoding='utf-8') as f:
+        with open('/content/text2.txt', 'r', encoding='utf-8') as f:
           additional_content = f.read()
 
         st.markdown(additional_content)
@@ -191,18 +191,15 @@ with tab3:
 
     with open('linear_regression_model.pkl', 'rb') as f:
         loaded_regression_bundle = pickle.load(f)
-
-    with open('knn_classification_model.pkl', 'rb') as f:
+    with open('xgb_classification_model.pkl', 'rb') as f:
         knn_pipeline = pickle.load(f)
 
-
     required_cols = list(knn_pipeline.feature_names_in_)
-    df_encoded = pd.get_dummies(df, drop_first=True)
-    bool_cols = df_encoded.select_dtypes(include=["bool"]).columns
-    df_encoded[bool_cols] = df_encoded[bool_cols].astype(int)
-    df_encoded = df_encoded.reindex(columns=required_cols, fill_value=0)
-
-    input_row = pd.DataFrame([df_encoded.median()])
+    base_values = {
+        col: (float(df[col].median()) if pd.api.types.is_numeric_dtype(df[col]) else df[col].mode()[0])
+        for col in required_cols
+    }
+    input_row = pd.DataFrame([base_values])
 
     user_updates = {
         'age': age,
@@ -219,7 +216,6 @@ with tab3:
     for col, val in user_updates.items():
         if col in input_row.columns:
             input_row[col] = val
-
 
     reg_df = pd.DataFrame([{
         'family_history_diabetes': family_history_diabetes,
@@ -240,9 +236,9 @@ with tab3:
         yes_no = knn_pipeline.predict(input_row)[0]
         proba = knn_pipeline.predict_proba(input_row)[0][1]
         if yes_no == 1:
-            st.error(f"Диабет: **Да** (Вероятность: {proba:.1%})")
+            st.error(f"Диабет: **Да**")
         else:
-            st.success(f"Диабет: **Нет** (Вероятность: {proba:.1%})")
+            st.success(f"Диабет: **Нет**")
 
     if btn2:
         reg_cols = loaded_regression_bundle['scaler'].feature_names_in_
