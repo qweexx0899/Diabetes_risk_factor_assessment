@@ -20,7 +20,7 @@ tab1, tab2, tab3 = st.tabs([
 ])
 
 with tab1:
-    with open('/content/text1.txt', 'r', encoding='utf-8') as f:
+    with open('text1.txt', 'r', encoding='utf-8') as f:
         text_content = f.read()
 
     st.markdown(text_content)
