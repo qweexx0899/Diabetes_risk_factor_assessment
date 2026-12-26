@@ -30,7 +30,7 @@ with tab2:
     st.table(df.head())
 
     with st.expander("Описание данных"):
-        with open('/content/text2.txt', 'r', encoding='utf-8') as f:
+        with open('text2.txt', 'r', encoding='utf-8') as f:
           additional_content = f.read()
 
         st.markdown(additional_content)
